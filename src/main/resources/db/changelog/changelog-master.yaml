@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-teachers.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-students.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/003-create-groups.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/004-create-courses.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/005-create-student-groups.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/006-create-group-courses.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/007-create-timetable.yaml
+      relativeToChangelogFile: true

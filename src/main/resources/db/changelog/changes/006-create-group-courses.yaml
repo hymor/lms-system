@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-group-courses
+      author: developer
+      changes:
+        - createTable:
+            tableName: group_courses
+            columns:
+              - column:
+                  name: group_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: course_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+
+        - addPrimaryKey:
+            tableName: group_courses
+            columnNames: group_id, course_id
+            constraintName: pk_group_courses
+
+        - createIndex:
+            tableName: group_courses
+            indexName: idx_group_courses_course_id
+            columns:
+              - column:
+                  name: course_id
+
+        - addForeignKeyConstraint:
+            baseTableName: group_courses
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: fk_group_courses_group
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: group_courses
+            baseColumnNames: course_id
+            referencedTableName: courses
+            referencedColumnNames: id
+            constraintName: fk_group_courses_course
+            onDelete: CASCADE
+
+      rollback:
+        - dropTable:
+            tableName: group_courses

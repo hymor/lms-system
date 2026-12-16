@@ -1,6 +1,8 @@
 package com.universitynj.lms.controller;
 
-import com.universitynj.lms.dto.timetable.*;
+import com.universitynj.lms.dto.timetable.TimetableCreateDto;
+import com.universitynj.lms.dto.timetable.TimetableResponseDto;
+import com.universitynj.lms.dto.timetable.TimetableUpdateDto;
 import com.universitynj.lms.service.TimetableService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -19,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.OffsetDateTime;
 
 @RestController
-@RequestMapping("/api/timetable")
+@RequestMapping("/api/v1/timetable")
 @RequiredArgsConstructor
 @Tag(
         name = "Timetable",

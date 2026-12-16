@@ -16,16 +16,20 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/courses")
+@RequestMapping("/api/v1/courses")
 @RequiredArgsConstructor
 @Tag(
         name = "Courses",
         description = "Course management API"
 )
 public class CourseController {
+
     private final CourseService courseService;
 
     @Operation(summary = "Create course")
+    @ApiResponse(responseCode = "201", description = "Course created")
+    @ApiResponse(responseCode = "400", description = "Invalid request")
+    @ApiResponse(responseCode = "404", description = "Teacher not found")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CourseResponseDto create(
@@ -35,27 +39,36 @@ public class CourseController {
     }
 
     @Operation(summary = "Get all courses")
+    @ApiResponse(responseCode = "200", description = "Courses retrieved")
     @GetMapping
     public Page<CourseResponseDto> getAllCourses(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String description,
-            @ParameterObject @PageableDefault(size = 20, sort = "id") Pageable pageable
+            @ParameterObject
+            @PageableDefault(size = 20, sort = "id") Pageable pageable
     ) {
-        return courseService.getAllCourses(name,description,pageable);
+        return courseService.getAllCourses(name, description, pageable);
     }
 
     @Operation(summary = "Get course by id")
+    @ApiResponse(responseCode = "200", description = "Course found")
+    @ApiResponse(responseCode = "404", description = "Course not found")
     @GetMapping("/{id}")
-    public CourseResponseDto getCourseById(@PathVariable Long id) {
+    public CourseResponseDto getCourseById(
+            @PathVariable Long id
+    ) {
         return courseService.getCourseById(id);
     }
 
-    @ApiResponse(responseCode = "200", description = "course updated")
-    @ApiResponse(responseCode = "400", description = "Invalid request")
-    @ApiResponse(responseCode = "404", description = "course or teacher  not found")
     @Operation(summary = "Update course")
+    @ApiResponse(responseCode = "200", description = "Course updated")
+    @ApiResponse(responseCode = "400", description = "Invalid request")
+    @ApiResponse(responseCode = "404", description = "Course or teacher not found")
     @PutMapping("/{id}")
-    public CourseResponseDto updateCourse(@PathVariable Long id, @Valid @RequestBody CourseUpdateDto courseUpdate) {
+    public CourseResponseDto updateCourse(
+            @PathVariable Long id,
+            @Valid @RequestBody CourseUpdateDto courseUpdate
+    ) {
         return courseService.update(id, courseUpdate);
     }
 
@@ -63,7 +76,9 @@ public class CourseController {
     @ApiResponse(responseCode = "204", description = "Course deleted")
     @ApiResponse(responseCode = "404", description = "Course not found")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCourse(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteCourse(
+            @PathVariable Long id
+    ) {
         courseService.deleteCourse(id);
 
         return ResponseEntity.noContent().build();

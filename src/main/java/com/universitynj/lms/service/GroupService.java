@@ -36,12 +36,12 @@ public class GroupService {
     private final CourseRepository courseRepository;
     private final CourseMapper courseMapper;
 
-    private Course findCourseOrThrow(Long id) {
+    private Course findCourse(Long id) {
         return courseRepository.findById(id)
                 .orElseThrow(() -> new CourseNotFoundException(id));
     }
 
-    private Group findGroupOrThrow(Long id) {
+    private Group findGroup(Long id) {
         return groupRepository.findById(id)
                 .orElseThrow(() -> new GroupNotFoundException(id));
     }
@@ -72,12 +72,12 @@ public class GroupService {
 
     @Transactional(readOnly = true)
     public GroupResponseDto getGroupById(Long id) {
-        return groupMapper.toResponse(findGroupOrThrow(id));
+        return groupMapper.toResponse(findGroup(id));
     }
 
     @Transactional
     public GroupResponseDto update(Long id, GroupUpdateDto dto) {
-        Group group = findGroupOrThrow(id);
+        Group group = findGroup(id);
         groupMapper.updateEntity(dto,group);
         return groupMapper.toResponse(group);
     }
@@ -85,23 +85,23 @@ public class GroupService {
 
     @Transactional
     public void addCourse(Long groupId, Long courseId) {
-        Group group = findGroupOrThrow(groupId);
-        Course course = findCourseOrThrow(courseId);
+        Group group = findGroup(groupId);
+        Course course = findCourse(courseId);
 
         group.getCourses().add(course);
     }
 
     @Transactional
     public void removeCourse(Long groupId, Long courseId) {
-        Group group = findGroupOrThrow(groupId);
-        Course course = findCourseOrThrow(courseId);
+        Group group = findGroup(groupId);
+        Course course = findCourse(courseId);
 
         group.getCourses().remove(course);
     }
 
     @Transactional(readOnly = true)
     public List<CourseResponseDto> getGroupCourses(Long groupId) {
-        Group group = findGroupOrThrow(groupId);
+        Group group = findGroup(groupId);
 
         return group.getCourses()
                 .stream()
@@ -112,8 +112,8 @@ public class GroupService {
 
     @Transactional
     public void deleteGroup(Long id) {
-        List<Student> students = studentRepository.findAllByGroups_Id(id);
-        Group group = findGroupOrThrow(id);
+        List<Student> students = studentRepository.findAllByGroupsId(id);
+        Group group = findGroup(id);
 
         boolean hasStudentsWithOnlyOneGroup = students.stream()
                 .anyMatch(s -> s.getGroups().size() == 1);

@@ -32,12 +32,12 @@ public class TimetableService {
     private final GroupRepository groupRepository;
     private final CourseRepository courseRepository;
 
-    private Timetable findTimetableOrThrow(Long id) {
+    private Timetable findTimetable(Long id) {
         return timetableRepository.findById(id)
                 .orElseThrow(() -> new TimetableNotFoundException(id));
     }
 
-    private Group findGroupOrThrow(Long id) {
+    private Group findGroup(Long id) {
         return groupRepository.findById(id)
                 .orElseThrow(() -> new GroupNotFoundException(id));
     }   private void validateDates(
@@ -62,7 +62,7 @@ public class TimetableService {
             );
         }
     }
-    private Course findCourseOrThrow(Long id) {
+    private Course findCourseoup(Long id) {
         return courseRepository.findById(id)
                 .orElseThrow(() -> new CourseNotFoundException(id));
     }
@@ -72,9 +72,9 @@ public class TimetableService {
 
         validateDates(dto.startDate(), dto.endDate());
 
-        Group group = findGroupOrThrow(dto.groupId());
+        Group group = findGroup(dto.groupId());
 
-        Course course = findCourseOrThrow(dto.courseId());
+        Course course = findCourseoup(dto.courseId());
 
         validateGroupCourse(group, course);
 
@@ -91,13 +91,13 @@ public class TimetableService {
     @Transactional(readOnly = true)
     public TimetableResponseDto getTimetableById(Long id) {
         return timetableMapper.toResponse(
-                findTimetableOrThrow(id)
+                findTimetable(id)
         );
     }
 
     @Transactional
     public void deleteTimetable(Long id) {
-        Timetable timetable = findTimetableOrThrow(id);
+        Timetable timetable = findTimetable(id);
         timetableRepository.delete(timetable);
     }
 
@@ -106,12 +106,12 @@ public class TimetableService {
             Long id,
             TimetableUpdateDto dto
     ) {
-        Timetable timetable = findTimetableOrThrow(id);
+        Timetable timetable = findTimetable(id);
 
         validateDates(dto.startDate(), dto.endDate());
 
-        Group group = findGroupOrThrow(dto.groupId());
-        Course course = findCourseOrThrow(dto.courseId());
+        Group group = findGroup(dto.groupId());
+        Course course = findCourseoup(dto.courseId());
 
         validateGroupCourse(group, course);
 

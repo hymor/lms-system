@@ -129,11 +129,11 @@ http://localhost:8080/v3/api-docs
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/students | List students |
-| GET | /api/teachers | List teachers |
-| GET | /api/groups | List groups |
-| GET | /api/courses | List courses |
-| GET | /api/timetable | List timetable entries |
+| GET | /api/v1/students | List students |
+| GET | /api/v1/teachers | List teachers |
+| GET | /api/v1/groups | List groups |
+| GET | /api/v1/courses | List courses |
+| GET | /api/v1/timetable | List timetable entries |
 
 Each resource supports standard CRUD operations.
 
@@ -141,40 +141,40 @@ Each resource supports standard CRUD operations.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/groups/{groupId}/courses | Get assigned courses |
-| PUT | /api/groups/{groupId}/courses/{courseId} | Assign a course |
-| DELETE | /api/groups/{groupId}/courses/{courseId} | Remove a course assignment |
+| GET | /api/v1/groups/{groupId}/courses | Get assigned courses |
+| PUT | /api/v1/groups/{groupId}/courses/{courseId} | Assign a course |
+| DELETE | /api/v1/groups/{groupId}/courses/{courseId} | Remove a course assignment |
 
 ### Timetable Filtering
 
 Get timetable entries for a group:
 
 ```http
-GET /api/timetable?groupId=1
+GET /api/v1/timetable?groupId=1
 ```
 
 Get timetable entries for a teacher:
 
 ```http
-GET /api/timetable?teacherId=1
+GET /api/v1/timetable?teacherId=1
 ```
 
 Filter by course:
 
 ```http
-GET /api/timetable?courseId=1
+GET /api/v1/timetable?courseId=1
 ```
 
 Pagination:
 
 ```http
-GET /api/timetable?page=0&size=20
+GET /api/v1/timetable?page=0&size=20
 ```
 
 ### Create a Timetable Entry
 
 ```http
-POST /api/timetable
+POST /api/v1/timetable
 Content-Type: application/json
 ```
 
@@ -210,4 +210,52 @@ Integration tests are planned after mentor review.
 
 ## Purpose
 
-This project was developed as an educational application to practice Java, Spring Boot, relational database design, REST API development and Docker deployment.
+This project was deve   loped as an educational application to practice Java, Spring Boot, relational database design, REST API development and Docker deployment.
+
+## Testing
+
+The application includes 79 automated tests covering application context initialization, REST API endpoints, business rules, database persistence, and scheduled timetable cleanup.
+
+### Testing stack
+
+- JUnit 5
+- Spring Boot Test
+- Testcontainers
+- PostgreSQL
+- RestTemplate
+- AssertJ
+
+Integration tests use a real PostgreSQL database running in an isolated Docker container. HTTP requests are executed against a running Spring Boot application using a random port.
+
+Tests do not use mocks. Test data is prepared and cleaned up independently.
+
+### Test coverage
+
+| Test class | Tests |
+|---|---:|
+| Application context | 1 |
+| Teacher integration | 9 |
+| Group integration | 13 |
+| Student integration | 15 |
+| Course integration | 14 |
+| Timetable integration | 22 |
+| Timetable cleanup scheduler | 5 |
+| **Total** | **79** |
+
+### Running tests
+
+Docker must be running before executing the tests.
+
+```bash
+./mvnw clean test
+```
+
+On Windows:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+Testcontainers automatically starts and stops the PostgreSQL test container. A manually configured database is not required.
+
+All 79 tests passed successfully.

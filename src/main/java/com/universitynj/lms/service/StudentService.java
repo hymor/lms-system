@@ -35,7 +35,7 @@ public class StudentService {
     private final GroupRepository groupRepository;
     private final GroupMapper groupMapper;
 
-    private Set<Group> findGroupsOrThrow(Set<Long> groupIds) {
+    private Set<Group> findGroups(Set<Long> groupIds) {
         List<Group> groups = groupRepository.findAllById(groupIds);
 
         Set<Long> foundIds = groups.stream()
@@ -58,7 +58,7 @@ public class StudentService {
 
     @Transactional
     public StudentResponseDto create(StudentCreateDto dto) {
-        Set<Group> groups = findGroupsOrThrow(dto.groupIds());
+        Set<Group> groups = findGroups(dto.groupIds());
 
         Student student = studentMapper.toEntity(dto);
 
@@ -99,7 +99,7 @@ public class StudentService {
 
         Student student = findStudentOrThrow(id);
 
-        Set<Group> groups = findGroupsOrThrow(dto.groupIds());
+        Set<Group> groups = findGroups(dto.groupIds());
 
         studentMapper.updateEntity(dto, student);
 

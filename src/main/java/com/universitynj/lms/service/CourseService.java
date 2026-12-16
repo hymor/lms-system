@@ -31,12 +31,12 @@ public class CourseService {
     private final CourseRepository courseRepository;
     private final TeacherRepository teacherRepository;
 
-    private Teacher findTeacherOrThrow(Long id) {
+    private Teacher findTeacher(Long id) {
         return teacherRepository.findById(id)
                 .orElseThrow(() -> new TeacherNotFoundException(id));
     }
 
-    private Course findCourseOrThrow(Long id) {
+    private Course findCourse(Long id) {
         return courseRepository.findById(id)
                 .orElseThrow(() -> new CourseNotFoundException(id));
     }
@@ -44,7 +44,7 @@ public class CourseService {
     @Transactional
     public CourseResponseDto create(CourseCreateDto dto) {
 
-        Teacher teacher = findTeacherOrThrow(dto.teacherId());
+        Teacher teacher = findTeacher(dto.teacherId());
 
         Course course = courseMapper.toEntity(dto);
 
@@ -77,13 +77,13 @@ public class CourseService {
 
     @Transactional(readOnly = true)
     public CourseResponseDto getCourseById(Long id) {
-        return courseMapper.toResponse(findCourseOrThrow(id));
+        return courseMapper.toResponse(findCourse(id));
     }
 
     @Transactional
     public CourseResponseDto update(Long id, CourseUpdateDto dto) {
-        Course course = findCourseOrThrow(id);
-        Teacher teacher = findTeacherOrThrow(dto.teacherId());
+        Course course = findCourse(id);
+        Teacher teacher = findTeacher(dto.teacherId());
         course.setTeacher(teacher);
         courseMapper.updateEntity(dto,course);
         return courseMapper.toResponse(course);
@@ -92,19 +92,7 @@ public class CourseService {
 
     @Transactional
     public void deleteCourse(Long id) {
-       /* List<Student> students = studentRepository.findAllByGroups_Id(id);*/
-        Course course = findCourseOrThrow(id);
-/*
-        boolean hasStudentsWithOnlyOneCourse = students.stream()
-                .anyMatch(s -> s.getGroups().size() == 1);
-
-        if (hasStudentsWithOnlyOneGroup) {
-            throw new GroupDeletionException(id);
-        }
-
-        students.forEach(student -> student.getGroups().remove(group));
-
-        studentRepository.flush();*/
+        Course course = findCourse(id);
         courseRepository.delete(course);
     }
 

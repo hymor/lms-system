@@ -3,12 +3,8 @@ package com.universitynj.lms.controller;
 import com.universitynj.lms.dto.course.CourseResponseDto;
 import com.universitynj.lms.dto.group.GroupCreateDto;
 import com.universitynj.lms.dto.group.GroupResponseDto;
-
 import com.universitynj.lms.dto.group.GroupUpdateDto;
-import com.universitynj.lms.dto.student.StudentResponseDto;
-import com.universitynj.lms.dto.student.StudentUpdateDto;
 import com.universitynj.lms.service.GroupService;
-
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -25,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/groups")
+@RequestMapping("/api/v1/groups")
 @RequiredArgsConstructor
 @Tag(
         name = "Groups",
@@ -37,6 +33,8 @@ public class GroupController {
     private final GroupService groupService;
 
     @Operation(summary = "Create group")
+    @ApiResponse(responseCode = "201", description = "Group created")
+    @ApiResponse(responseCode = "400", description = "Invalid request")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public GroupResponseDto create(
@@ -46,6 +44,7 @@ public class GroupController {
     }
 
     @Operation(summary = "Get all groups")
+    @ApiResponse(responseCode = "200", description = "Groups retrieved")
     @GetMapping
     public Page<GroupResponseDto> getAllGroups(
             @RequestParam(required = false) String name,
@@ -55,18 +54,26 @@ public class GroupController {
     }
 
     @Operation(summary = "Get group by id")
+    @ApiResponse(responseCode = "200", description = "Group found")
+    @ApiResponse(responseCode = "404", description = "Group not found")
     @GetMapping("/{id}")
     public GroupResponseDto getGroupById(@PathVariable Long id) {
         return groupService.getGroupById(id);
     }
 
     @Operation(summary = "Update group")
+    @ApiResponse(responseCode = "200", description = "Group updated")
+    @ApiResponse(responseCode = "400", description = "Invalid request")
+    @ApiResponse(responseCode = "404", description = "Group not found")
     @PutMapping("/{id}")
     public GroupResponseDto updateGroup(@PathVariable Long id, @Valid @RequestBody GroupUpdateDto groupUpdate) {
         return groupService.update(id, groupUpdate);
     }
 
     @Operation(summary = "Delete group")
+    @ApiResponse(responseCode = "204", description = "Group deleted")
+    @ApiResponse(responseCode = "404", description = "Group not found")
+    @ApiResponse(responseCode = "409", description = "Students cannot be left without a group")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteGroup(@PathVariable Long id) {
         groupService.deleteGroup(id);
@@ -76,6 +83,8 @@ public class GroupController {
 
 
     @Operation(summary = "Get group courses")
+    @ApiResponse(responseCode = "200", description = "Group courses retrieved")
+    @ApiResponse(responseCode = "404", description = "Group not found")
     @GetMapping("/{groupId}/courses")
     public List<CourseResponseDto> getGroupCourses(
             @PathVariable Long groupId

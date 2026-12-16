@@ -1,13 +1,11 @@
 package com.universitynj.lms;
 
+import com.universitynj.lms.integration.AbstractIntegrationTest;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class LmsApplicationTests {
+class LmsApplicationTests extends AbstractIntegrationTest {
 
 	@Test
 	void contextLoads() {
 	}
-
 }

@@ -10,5 +10,5 @@ import java.util.List;
 public interface StudentRepository
         extends JpaRepository<Student, Long>,
         JpaSpecificationExecutor<Student> {
-    List<Student> findAllByGroups_Id(Long groupId);
+    List<Student> findAllByGroupsId(Long groupId);
 }

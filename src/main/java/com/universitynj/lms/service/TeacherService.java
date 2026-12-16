@@ -21,7 +21,7 @@ public class TeacherService {
     private final TeacherMapper teacherMapper;
     private final TeacherRepository teacherRepository;
 
-    private Teacher findTeacherOrThrow(Long id) {
+    private Teacher findTeacher(Long id) {
         return teacherRepository.findById(id)
                 .orElseThrow(() -> new TeacherNotFoundException(id));
     }
@@ -57,19 +57,19 @@ public class TeacherService {
 
     @Transactional(readOnly = true)
     public TeacherResponseDto getTeacherById(Long id) {
-        return teacherMapper.toResponse(findTeacherOrThrow(id));
+        return teacherMapper.toResponse(findTeacher(id));
     }
 
     @Transactional
     public TeacherResponseDto update(Long id, TeacherUpdateDto dto) {
-        Teacher teacher = findTeacherOrThrow(id);
+        Teacher teacher = findTeacher(id);
         teacherMapper.updateEntity(dto,teacher);
         return teacherMapper.toResponse(teacher);
     }
 
     @Transactional
     public void deleteTeacher(Long id) {
-        Teacher teacher = findTeacherOrThrow(id);
+        Teacher teacher = findTeacher(id);
 
         teacherRepository.delete(teacher);
     }

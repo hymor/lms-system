@@ -1,0 +1,26 @@
+### Без фильтрации
+GET http://localhost:8080/api/teachers
+
+### По имени
+GET http://localhost:8080/api/teachers?firstName=James
+
+### По части имени, без учёта регистра
+GET http://localhost:8080/api/teachers?firstName=jam
+
+### По фамилии
+GET http://localhost:8080/api/teachers?lastName=Gosling
+
+### Комбинированный поиск
+GET http://localhost:8080/api/teachers?firstName=James&lastName=Gosling
+
+### Поиск с пагинацией и сортировкой
+GET http://localhost:8080/api/teachers?firstName=James&page=0&size=2&sort=id,desc
+
+### Пустой параметр
+GET http://localhost:8080/api/teachers?firstName=
+
+### Несуществующее имя
+GET http://localhost:8080/api/teachers?firstName=abcdef
+
+### По имени
+POST http://localhost:8080/api/teachers?firstName=Lebron&lastName=Kennys

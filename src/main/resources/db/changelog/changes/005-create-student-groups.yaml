@@ -1,0 +1,44 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-student-groups
+      author: developer
+      changes:
+        - createTable:
+            tableName: student_groups
+            columns:
+              - column:
+                  name: student_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: group_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+
+        - addPrimaryKey:
+            tableName: student_groups
+            columnNames: student_id, group_id
+            constraintName: pk_student_groups
+
+        - addForeignKeyConstraint:
+            baseTableName: student_groups
+            baseColumnNames: student_id
+            referencedTableName: students
+            referencedColumnNames: id
+            constraintName: fk_student_groups_student
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: student_groups
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: fk_student_groups_group
+            onDelete: RESTRICT
+
+      rollback:
+        - dropTable:
+            tableName: student_groups
